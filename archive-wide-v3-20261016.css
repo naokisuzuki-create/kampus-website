@@ -118,3 +118,9 @@
 
 /* Match seminar image letterboxing to the detail-page navy masthead */
 .seminar-media{background:#1b315b}
+
+/* Keep the complete medical hero artwork visible at desktop widths. */
+@media(min-width:761px){
+  .hero.hero-medical{min-height:0;aspect-ratio:16/9}
+  .hero-medical .hero-photo{background-size:contain;background-position:center center;background-color:#f3f6fc}
+}
