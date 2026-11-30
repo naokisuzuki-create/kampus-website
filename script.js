@@ -73,7 +73,7 @@ async function initializePublicData(){
       grid.replaceChildren();
       const display=rows.filter(x=>x.image_path);
       if(!display.length){
-        for(let i=0;i<8;i++){const tile=document.createElement("div");tile.className="sponsor-placeholder";tile.textContent="協賛企業バナー";grid.appendChild(tile);}
+        const note=document.createElement("p");note.className="small-note";note.textContent="現在、掲載している協賛企業情報はありません。";grid.appendChild(note);
         return;
       }
       display.forEach(item=>{
@@ -81,7 +81,7 @@ async function initializePublicData(){
         if(typeof item.url==="string"&&/^https:\/\//i.test(item.url)){a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";}
         const image=document.createElement("img");image.src=item.image_path;image.alt=String(item.name||"協賛企業");image.loading="lazy";a.appendChild(image);grid.appendChild(a);
       });
-    }catch(err){grid.textContent="協賛企業情報は準備中です。";}
+    }catch(err){grid.textContent="協賛企業情報を取得できませんでした。";}
   }
 }
 
@@ -99,7 +99,7 @@ async function renderKampusSeminars(){
       if(detailLink){card.setAttribute("tabindex","0");card.setAttribute("role","link");card.setAttribute("aria-label",String(item.title||"セミナー")+"の詳細を見る");card.addEventListener("click",e=>{if(!e.target.closest("a"))location.href=detailLink;});card.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.target.closest("a"))location.href=detailLink;});}
       const media=document.createElement("div");media.className="seminar-media";
       if(seminarCardImage(item)){
-        const img=document.createElement("img");img.src=seminarCardImage(item);img.alt=String(item.title||"セミナー")+" の案内画像";img.loading="lazy";img.onerror=()=>{media.replaceChildren();const p=document.createElement("div");p.className="seminar-media-placeholder";p.textContent="セミナーの案内画像を準備中です";media.appendChild(p);};media.appendChild(img);
+        const img=document.createElement("img");img.src=seminarCardImage(item);img.alt=String(item.title||"セミナー")+" の案内画像";img.loading="lazy";img.onerror=()=>{media.replaceChildren();const p=document.createElement("div");p.className="seminar-media-placeholder";p.textContent="セミナー案内画像はありません";media.appendChild(p);};media.appendChild(img);
       }else{const placeholder=document.createElement("div");placeholder.className="seminar-media-placeholder";placeholder.textContent="セミナーの案内画像を準備中です";media.appendChild(placeholder);}
       const body=document.createElement("div");body.className="seminar-body";
       const kicker=document.createElement("p");kicker.className="card-kicker";kicker.textContent="SEMINAR INFORMATION";body.appendChild(kicker);
@@ -140,7 +140,7 @@ async function renderSeminarDetail(){
   addDetailField(fields,"講演内容",item.lectures);
   const poster=document.getElementById("detailPoster");
   if(typeof item.image_path==="string"&&/^(\.\/assets\/images\/|https:\/\/)/.test(item.image_path)){
-    const img=document.createElement("img");img.src=seminarCardImage(item);img.alt=String(item.title||"セミナー")+"の開催案内";img.onerror=()=>{poster.textContent="開催案内画像は準備中です。";};poster.appendChild(img);
+    const img=document.createElement("img");img.src=seminarCardImage(item);img.alt=String(item.title||"セミナー")+"の開催案内";img.onerror=()=>{poster.textContent="開催案内画像はありません。";};poster.appendChild(img);
   }else poster.textContent="開催案内画像は準備中です。";
   const notice=document.getElementById("detailAnnouncement");
   if(item.announcement){notice.textContent=String(item.announcement);document.getElementById("detailNarrativeSection").hidden=false;}
@@ -164,7 +164,7 @@ async function renderSeminarDetail(){
       const a=document.createElement("a");a.href=item[key];a.target="_blank";a.rel="noopener noreferrer";a.className="detail-cta";a.textContent=label+" ↗";actions.appendChild(a);
     }
   });
-  if(!actions.childElementCount){const p=document.createElement("p");p.className="small-note";p.textContent="参加方法・詳細情報は準備中です。";actions.appendChild(p);}
+  if(!actions.childElementCount){const p=document.createElement("p");p.className="small-note";p.textContent="参加方法・詳細情報は、掲載されている開催案内をご確認ください。";actions.appendChild(p);}
   host.hidden=false;
   document.getElementById("detailLoading").hidden=true;
  }catch(e){document.getElementById("detailLoading").textContent="開催情報を取得できませんでした。";console.warn(e);}
