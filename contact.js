@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   widgetSection.hidden = false;
-  notice.textContent = "現在は接続テスト中です。入力・認証の確認はできますが、お問い合わせはまだ受け付けていません。";
+  notice.textContent = "必要事項を入力し、ロボット認証を完了してから送信してください。";
   notice.classList.remove("contact-notice");
 
   function refreshButton() {
