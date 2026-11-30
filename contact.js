@@ -2,7 +2,7 @@
 
 // Set after deploying and testing the Worker; use its full /contact URL.
 // Keep empty until GAS and Worker integration tests are complete.
-const KAMPUS_CONTACT_API = "";
+const KAMPUS_CONTACT_API = "https://kampus-contact.key-9629.workers.dev/contact";
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("kampusContactForm");
@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   widgetSection.hidden = false;
-  notice.textContent = "必要事項を入力し、ロボット認証を完了してから送信してください。";
+  notice.textContent = "現在は接続テスト中です。入力・認証の確認はできますが、お問い合わせはまだ受け付けていません。";
   notice.classList.remove("contact-notice");
 
   function refreshButton() {
