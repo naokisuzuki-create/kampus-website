@@ -100,7 +100,7 @@ async function renderKampusSeminars(){
       const media=document.createElement("div");media.className="seminar-media";
       if(seminarCardImage(item)){
         const img=document.createElement("img");img.src=seminarCardImage(item);img.alt=String(item.title||"セミナー")+" の案内画像";img.loading="lazy";img.onerror=()=>{media.replaceChildren();const p=document.createElement("div");p.className="seminar-media-placeholder";p.textContent="セミナー案内画像はありません";media.appendChild(p);};media.appendChild(img);
-      }else{const placeholder=document.createElement("div");placeholder.className="seminar-media-placeholder";placeholder.textContent="セミナーの案内画像を準備中です";media.appendChild(placeholder);}
+      }else{const placeholder=document.createElement("div");placeholder.className="seminar-media-placeholder";placeholder.textContent="セミナー案内画像はありません";media.appendChild(placeholder);}
       const body=document.createElement("div");body.className="seminar-body";
       const kicker=document.createElement("p");kicker.className="card-kicker";kicker.textContent="SEMINAR INFORMATION";body.appendChild(kicker);
       const heading=document.createElement("h3");heading.textContent=String(item.title||"セミナー開催案内");body.appendChild(heading);
@@ -141,7 +141,7 @@ async function renderSeminarDetail(){
   const poster=document.getElementById("detailPoster");
   if(typeof item.image_path==="string"&&/^(\.\/assets\/images\/|https:\/\/)/.test(item.image_path)){
     const img=document.createElement("img");img.src=seminarCardImage(item);img.alt=String(item.title||"セミナー")+"の開催案内";img.onerror=()=>{poster.textContent="開催案内画像はありません。";};poster.appendChild(img);
-  }else poster.textContent="開催案内画像は準備中です。";
+  }else poster.textContent="開催案内画像はありません。";
   const notice=document.getElementById("detailAnnouncement");
   if(item.announcement){notice.textContent=String(item.announcement);document.getElementById("detailNarrativeSection").hidden=false;}
   const posters=document.getElementById("detailExtraPoster");
