@@ -10,10 +10,14 @@
  * Turnstile is verified ONCE by GAS submitContactForm(). Do not also redeem
  * the same token in this Worker.
  */
-const ALLOWED_ORIGIN = "https://naokisuzuki-create.github.io";
+const ALLOWED_ORIGINS = new Set([
+  "https://naokisuzuki-create.github.io",
+  "https://www.kansai-purification.com",
+  "https://kansai-purification.com",
+]);
 const MAX_BODY_BYTES = 18000;
 
-function responseJSON(data, status, origin = ALLOWED_ORIGIN) {
+function responseJSONBase(data, status, origin) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
@@ -33,7 +37,12 @@ export default {
     const origin = request.headers.get("Origin");
     const url = new URL(request.url);
 
-    if (origin !== ALLOWED_ORIGIN) {
+    const allowed = ALLOWED_ORIGINS.has(origin);
+    const corsOrigin = allowed ? origin : "";
+    const responseJSON = (data, status) =>
+      responseJSONBase(data, status, corsOrigin);
+
+    if (!allowed) {
       return responseJSON({ ok: false, error: "Forbidden" }, 403);
     }
     if (url.pathname !== "/contact") {
@@ -43,7 +52,7 @@ export default {
       return new Response(null, {
         status: 204,
         headers: {
-          "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
+          "Access-Control-Allow-Origin": origin,
           "Access-Control-Allow-Methods": "POST, OPTIONS",
           "Access-Control-Allow-Headers": "Content-Type",
           "Access-Control-Max-Age": "600",
